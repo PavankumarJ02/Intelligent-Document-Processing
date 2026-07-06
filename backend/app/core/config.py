@@ -37,6 +37,10 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("AZURE_DOCUMENT_INTELLIGENCE_KEY"),
     )
+    azure_document_intelligence_model_id: str = Field(
+        default="prebuilt-read",
+        validation_alias=AliasChoices("AZURE_DOCUMENT_INTELLIGENCE_MODEL_ID"),
+    )
     azure_language_endpoint: str | None = Field(
         default=None,
         validation_alias=AliasChoices("AZURE_LANGUAGE_ENDPOINT"),

@@ -25,13 +25,20 @@ Module 3 adds Azure Blob Storage integration:
 - Safe, unique blob naming for uploaded documents
 - Structured upload result metadata for repository persistence
 
+Module 4 adds Azure AI Document Intelligence extraction:
+
+- A dedicated extraction service around Azure Document Intelligence
+- Runtime validation for endpoint, key, and model configuration
+- Text extraction from raw document bytes using the configured model
+- Normalized full-document and per-page extraction results
+- Structured application errors for upstream API handling
+
 ## Planned Modules
 
-1. Azure AI Document Intelligence extraction service
-2. Azure AI Language entity extraction service
-3. Ingestion API that coordinates upload, extraction, and persistence
-4. Search API across filename and extracted text
-5. Frontend for upload and search workflows
+1. Azure AI Language entity extraction service
+2. Ingestion API that coordinates upload, extraction, and persistence
+3. Search API across filename and extracted text
+4. Frontend for upload and search workflows
 
 ## Runtime Notes
 
