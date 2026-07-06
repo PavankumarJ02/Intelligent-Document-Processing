@@ -25,6 +25,10 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("AZURE_BLOB_CONTAINER_NAME"),
     )
+    azure_blob_create_container_if_missing: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("AZURE_BLOB_CREATE_CONTAINER_IF_MISSING"),
+    )
     azure_document_intelligence_endpoint: str | None = Field(
         default=None,
         validation_alias=AliasChoices("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT"),
