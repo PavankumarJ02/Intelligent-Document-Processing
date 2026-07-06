@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     debug: bool = False
     api_prefix: str = "/api/v1"
+    max_upload_size_bytes: int = Field(
+        default=20 * 1024 * 1024,
+        validation_alias=AliasChoices("MAX_UPLOAD_SIZE_BYTES"),
+    )
     sqlite_db_path: Path = BASE_DIR / "backend" / "app.db"
     uploads_dir: Path = BASE_DIR / "uploads"
     azure_blob_connection_string: str | None = Field(
@@ -48,6 +52,10 @@ class Settings(BaseSettings):
     azure_language_key: str | None = Field(
         default=None,
         validation_alias=AliasChoices("AZURE_LANGUAGE_KEY"),
+    )
+    azure_language_default_language: str = Field(
+        default="en",
+        validation_alias=AliasChoices("AZURE_LANGUAGE_DEFAULT_LANGUAGE"),
     )
     azure_search_endpoint: str | None = Field(
         default=None,

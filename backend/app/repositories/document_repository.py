@@ -13,6 +13,12 @@ from app.schemas.document import (
 class DocumentRepository:
     """SQLite-backed persistence for document metadata."""
 
+    @staticmethod
+    def _normalize_pagination(*, limit: int, offset: int) -> tuple[int, int]:
+        normalized_limit = max(1, min(limit, 100))
+        normalized_offset = max(0, offset)
+        return normalized_limit, normalized_offset
+
     def create(self, payload: DocumentCreate) -> DocumentRecord:
         with get_db_connection() as connection:
             cursor = connection.execute(
@@ -72,6 +78,7 @@ class DocumentRepository:
         return self._map_row(row) if row else None
 
     def list_documents(self, *, limit: int = 50, offset: int = 0) -> list[DocumentRecord]:
+        limit, offset = self._normalize_pagination(limit=limit, offset=offset)
         with get_db_connection() as connection:
             rows = connection.execute(
                 """
@@ -96,7 +103,14 @@ class DocumentRepository:
 
         return [self._map_row(row) for row in rows]
 
+    def count_documents(self) -> int:
+        with get_db_connection() as connection:
+            row = connection.execute("SELECT COUNT(*) AS count FROM documents").fetchone()
+
+        return int(row["count"]) if row else 0
+
     def search(self, query: str, *, limit: int = 50, offset: int = 0) -> list[DocumentSearchResult]:
+        limit, offset = self._normalize_pagination(limit=limit, offset=offset)
         search_value = f"%{query.strip()}%"
         with get_db_connection() as connection:
             rows = connection.execute(
@@ -122,6 +136,20 @@ class DocumentRepository:
             ).fetchall()
 
         return [DocumentSearchResult(**self._map_row(row).model_dump()) for row in rows]
+
+    def count_search_results(self, query: str) -> int:
+        search_value = f"%{query.strip()}%"
+        with get_db_connection() as connection:
+            row = connection.execute(
+                """
+                SELECT COUNT(*) AS count
+                FROM documents
+                WHERE filename LIKE ? OR COALESCE(extracted_text, '') LIKE ?
+                """,
+                (search_value, search_value),
+            ).fetchone()
+
+        return int(row["count"]) if row else 0
 
     def update(self, document_id: int, payload: DocumentUpdate) -> DocumentRecord | None:
         updates: dict[str, Any] = payload.model_dump(exclude_unset=True)

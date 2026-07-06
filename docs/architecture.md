@@ -33,16 +33,37 @@ Module 4 adds Azure AI Document Intelligence extraction:
 - Normalized full-document and per-page extraction results
 - Structured application errors for upstream API handling
 
+Module 5 adds Azure AI Language entity extraction:
+
+- A dedicated language service for named entity recognition
+- Runtime validation for Azure AI Language endpoint and key
+- Normalized entity results with category, confidence, and offsets
+- Grouped summaries for names, dates, amounts, addresses, organizations, and locations
+- Structured error handling for Azure Language failures
+
+Module 6 adds the ingestion API orchestration:
+
+- A dedicated orchestration service that coordinates upload, extraction, and persistence
+- `POST /api/v1/documents` for end-to-end document ingestion
+- Validation for filename, content type, empty files, and max upload size
+- Status transitions across `uploaded`, `stored`, `processing`, `processed`, and `failed`
+- Persisted extraction payloads that include raw entities, grouped entities, model metadata, and page data
+
+Module 7 adds document search and retrieval APIs:
+
+- `GET /api/v1/documents` for paginated document listing
+- `GET /api/v1/documents/{document_id}` for document retrieval by ID
+- `GET /api/v1/documents/search?q=...` for searching filename and extracted text
+- Total-count responses to support frontend pagination
+- Search and pagination validation with clean 4xx errors
+
 ## Planned Modules
 
-1. Azure AI Language entity extraction service
-2. Ingestion API that coordinates upload, extraction, and persistence
-3. Search API across filename and extracted text
-4. Frontend for upload and search workflows
+1. Frontend for upload and search workflows
 
 ## Runtime Notes
 
 - The backend entrypoint is `backend/app/main.py`
-- The API currently exposes `GET /api/v1/health`
+- The API currently exposes `GET /api/v1/health`, `POST /api/v1/documents`, `GET /api/v1/documents`, `GET /api/v1/documents/{document_id}`, and `GET /api/v1/documents/search`
 - Configuration is loaded from environment variables or a local `.env` file
 - The uploads directory is created automatically at application startup

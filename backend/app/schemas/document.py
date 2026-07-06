@@ -49,3 +49,18 @@ class DocumentRecord(BaseModel):
 
 class DocumentSearchResult(DocumentRecord):
     pass
+
+
+class DocumentListResponse(BaseModel):
+    items: list[DocumentRecord]
+    total: int
+    limit: int = Field(ge=1)
+    offset: int = Field(ge=0)
+
+
+class DocumentSearchResponse(BaseModel):
+    query: str = Field(min_length=1)
+    items: list[DocumentSearchResult]
+    total: int
+    limit: int = Field(ge=1)
+    offset: int = Field(ge=0)
