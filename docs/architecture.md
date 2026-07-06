@@ -10,15 +10,21 @@ Module 1 establishes the backend runtime foundation for the Intelligent Document
 - Health endpoint for runtime verification
 - Base repository structure for backend, frontend, docs, and uploads
 
+Module 2 adds the SQLite persistence layer:
+
+- Automatic database initialization at application startup
+- A `documents` table for file and extraction metadata
+- Indexed filename and status columns for common lookups
+- A repository layer for create, read, list, search, and update operations
+
 ## Planned Modules
 
-1. SQLite persistence layer for document metadata
-2. Azure Blob Storage integration for source files
-3. Azure AI Document Intelligence extraction service
-4. Azure AI Language entity extraction service
-5. Ingestion API that coordinates upload, extraction, and persistence
-6. Search API across filename and extracted text
-7. Frontend for upload and search workflows
+1. Azure Blob Storage integration for source files
+2. Azure AI Document Intelligence extraction service
+3. Azure AI Language entity extraction service
+4. Ingestion API that coordinates upload, extraction, and persistence
+5. Search API across filename and extracted text
+6. Frontend for upload and search workflows
 
 ## Runtime Notes
 
